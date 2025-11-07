@@ -1,5 +1,5 @@
 import { FIELDS_NAMES } from './constants';
-import { sendData, validateFieldAndGetNewState } from './utils';
+import { sendData, validateFieldAndGetNewState, focusOnSubmitButton } from './utils';
 import { useState, useRef } from 'react';
 import styles from './App.module.css';
 
@@ -49,7 +49,12 @@ export const App = () => {
     };
 
     const onChange = ({ target }) => {
-        updateState(target.name, target.value);
+        if (target.name === FIELDS_NAMES.PASSWORD_REPEAT) {
+            updateState(target.name, target.value, true);
+            focusOnSubmitButton(getState, submitButtonRef, target);
+        } else {
+            updateState(target.name, target.value);
+        }
     };
 
     const onBlur = ({ target }) => {
@@ -92,7 +97,6 @@ export const App = () => {
                         value={passwordRepeat}
                         placeholder="Повторите пароль"
                         onChange={onChange}
-                        onBlur={onBlur}
                         className={styles.input}
                     />
                     {errors.passwordRepeat && (
