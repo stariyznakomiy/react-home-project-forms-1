@@ -5,6 +5,56 @@
   padding: 20px;
 }
 
-.errorLabel {
+.app * {
+  box-sizing: border-box;
+}
+
+.input-wrapper {
+  max-width: 360px;
+  margin: 0 auto 16px;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 8px;
+  border: 1px solid #a7a7a7;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.error {
+  font-size: 14px;
+  line-height: 17px;
+  text-align: left;
   color: red;
+}
+
+.button {
+  width: 100%;
+  max-width: 280px;
+  min-height: 50px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #50c263;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: white;
+  cursor: pointer;
+  outline: none;
+  transition: 0.3s ease 0s;
+  transition-property: opacity, background-color;
+}
+
+.button:hover,
+.button:focus {
+  background-color: #419e51;
+}
+
+.button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
 }
